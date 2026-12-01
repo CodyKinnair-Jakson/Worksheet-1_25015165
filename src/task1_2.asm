@@ -12,17 +12,21 @@ segment .bss
         global asm_main
     asm_main:
         pusha
-        mov eax, msg1 ; note that this is a pointer!
+
+        mov eax, msg1 ;
         call print_string
         call read_int ; read the first integer
         mov [integer1], eax ; store it in memory
-        mov eax, msg1 ; note that this is a pointer!
+
+        mov eax, msg1 ; 
         call print_string
         call read_int ; read the second integer
         mov [integer2], eax ; store it in memory
+
         mov eax, [integer1] ; eax = first integer
         add eax, [integer2] ; eax += second integer
         mov [result], eax ; store the result
+
         mov eax, msg2 ; note that this is a pointer
         call print_string
         mov eax, [integer1] ; note that this is a value

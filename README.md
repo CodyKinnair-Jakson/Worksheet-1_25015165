@@ -1,1 +1,20 @@
 # Worksheet-1_25015165
+First of all, from the worksheet1 directory i navigate into the src folder (cd src ) then run make all to create all the .o files and to compile all these files together to create the exe files.
+
+
+Task1:
+Then i can run the task1 file with ./task1 which has 15 and 6 stored as doubles ![](image-6.png) then creates a stack for C to be able to run. It then pushes 15 into the eax register and adds 6 to it storing the result in eax which it then prints to the screen by calling print_int![](image-7.png).
+![](image-1.png)
+
+I can then run task1_2 which first, stores all the strings im going to need later in the .data section ![](image-3.png) and then reserves space for all the variables im going to use in the .bss section![](image-4.png). This then calls the .text section with the main bulk of the code which calls asm_main to push all the registers onto the stack for me to use, which i first use by moving the first message ("Enter a number:") into eax for me to be able to call print_string to display the message onto the screen I can then call read_int to store the users response then repeat all this to get the users second number![](image-5.png). I can then add these two numbers the same as in task 1 and print out the ruslt stament by using the same logic as printing the first message.
+![](image-2.png)
+
+
+Task2:
+Firstly, task2.asm creates the strings that ill need later same as task1_2 in the .data segment![](image-8.png). It then reserves space for future variables in the .bss segment same as task1_2 again ![](image-9.png). Then at the start of asm_main name_start is called which prints message1 to ask the user their name and initialises length and bool as 0![](image-10.png). then it goes to name_check which reads each char of the inputed name one by one and compares the chars ascii value with A, Z, a and z to check whether the char is a letter either upper case or lower and if its upper it gets converted to lower by adding 32 to it and if it's not a letter it goes to 'invalid_char' and if it is qual to 10 (a blank space) then it goes to 'name_end' ![](image-11.png). If the char is found to be invalid bool is set to 1 and the programme coninues to check the rest of the characters to clear the stack but once it gets to the end of word and goes to 'name_end' where it checks if 'bool' is 0 and if not goes to 'name error' where it prints an error message and restarts at 'name_start' ![](image-12.png), ![](image-13.png). Otherwise, if the char is valid, the programme will go to 'store_char' where it will compare the length of the name to 14 and if it's greater it will jump to 'invalid_char' same as if the char was invalid before. But if it is less than 14 it will add the char to 'name' and increase 'length' by one ![](image-14.png). Finally once it gets to 'name_end' it adds a blank space on the end of name makes sure the name isn't blank then goes to 'amoun_start' ![](image-15.png). Then once at 'amount_start' it does a very simialr thing as the number checks just instead of checking the char is a letter it checks that the input is between 50 and 100 which is much simpler ![](image-16.png). If the inputed number is between 50 and 100 it jumps to 'loop_start' where it prints the welcome message then the users name and decrease the amount by 1 until the amount = 0 ![](image-17.png).
+![](image-18.png)
+
+
+Task3:
+For the make file I needed to first make the driver.o and asm_io.o files useing their respective gcc and nasm commands ![](image-19.png). I then made the three task .o files using the same nasm command. Now that all the files are in binary for the computer to read and i can compile each task with the driver and asm.o file using the gcc -m32 command again and now that all these command are ready in the make file i can make the all command calling the compile commands which will call all the other commands as they depend on the them ![](image-20.png). With all this i can then make a clean command to be able remove all the files that are made to be able to re compile them if any changes are made.
+![](image-21.png)
